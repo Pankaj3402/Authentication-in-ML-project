@@ -1,0 +1,79 @@
+﻿@model IEnumerable<UserViewModel>
+
+@{
+    ViewData["Title"] = "Register";
+}
+
+<h2>Register User</h2>
+
+<form asp-action="Register" method="post">
+
+    <div class="form-group">
+        <label>Name</label>
+        <input name="Name" class="form-control" />
+    </div>
+
+    <br />
+
+    <div class="form-group">
+        <label>Email</label>
+        <input name="Email" class="form-control" />
+    </div>
+
+    <br />
+
+    <div class="form-group">
+        <label>Password</label>
+        <input name="Password" type="password" class="form-control" />
+    </div>
+
+    <br />
+
+    <div class="form-group">
+        <label>Role</label>
+        <input name="RoleName" class="form-control" />
+    </div>
+
+    <br />
+
+    <button type="submit" class="btn btn-success">Register</button>
+
+</form>
+
+<hr />
+
+<h3>Registered Users</h3>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Password</th>
+            <th>Role</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @if (Model?.Any() == true)
+        {
+            foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Id</td>
+                    <td>@item.Name</td>
+                    <td>@item.Email</td>
+                    <td>@item.Password</td>
+                    <td>@item.RoleName</td>
+                </tr>
+            }
+        }
+
+    </tbody>
+</table>
+
+<br />
+
+<a asp-action="Login">Back to Login</a>
